@@ -1,0 +1,157 @@
+/* --- Table of Contents ---
+1.  CSS Variables & Global Styles
+2.  Layout & Container
+3.  Header & Navigation
+4.  Main Content Sections
+5.  Footer
+6.  Mobile Menu Styles
+7.  Responsive Design
+-------------------------- */
+
+/* 1. CSS Variables & Global Styles */
+:root {
+    --primary-color: #0a192f;
+    --secondary-color: #112240;
+    --accent-color: #64ffda;
+    --text-light: #ccd6f6;
+    --text-dark: #8892b0;
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--text-light);
+}
+
+h1, h2 {
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+/* 2. Layout & Container */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* 3. Header & Navigation */
+.site-header {
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    background-color: rgba(10, 25, 47, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 10;
+}
+
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+}
+
+.nav-menu li {
+    margin-left: 20px;
+}
+
+/* 4. Main Content Sections (Same as before) */
+main section {
+    padding: 100px 0;
+}
+.hero { text-align: center; }
+.hero h1 { font-size: 3.5rem; }
+.hero .subtitle { font-size: 1.2rem; color: var(--text-dark); margin-bottom: 30px; }
+.btn { display: inline-block; padding: 12px 24px; border: 1px solid var(--accent-color); border-radius: 4px; color: var(--accent-color); font-weight: bold; transition: background-color 0.3s ease; }
+.btn:hover { background-color: rgba(100, 255, 218, 0.1); color: var(--accent-color); }
+.about-me, .contact-me { max-width: 700px; margin: 0 auto; text-align: center; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+.project-card { background-color: var(--secondary-color); padding: 25px; border-radius: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.3s ease; }
+.project-card:hover { transform: translateY(-5px); }
+.project-card h3 { color: var(--accent-color); margin-bottom: 10px; }
+.project-card p { color: var(--text-dark); margin-bottom: 15px; }
+
+/* 5. Footer (Same as before) */
+.site-footer {
+    text-align: center;
+    padding: 20px 0;
+    color: var(--text-dark);
+}
+
+/* 6. Mobile Menu Styles */
+.menu-toggle {
+    display: none; /* Hidden by default */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1000;
+}
+
+.menu-toggle .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-light);
+    margin: 5px 0;
+    transition: all 0.3s ease-in-out;
+}
+
+/* 7. Responsive Design */
+@media(max-width: 768px) {
+    .menu-toggle {
+        display: block; /* Show the hamburger */
+    }
+
+    .nav-menu {
+        display: none; /* Hide the nav links by default */
+        flex-direction: column;
+        position: absolute;
+        top: 80px; /* Position below header */
+        right: 0;
+        background-color: var(--secondary-color);
+        width: 100%;
+        text-align: center;
+        padding: 20px 0;
+    }
+
+    .nav-menu.is-active {
+        display: flex; /* Show the menu when active */
+    }
+
+    .nav-menu li {
+        margin: 15px 0;
+    }
+}
